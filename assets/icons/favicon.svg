@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#251044"/>
+      <stop offset="100%" stop-color="#160B2E"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFB6D9"/>
+      <stop offset="100%" stop-color="#C8A2FF"/>
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB6D9"/>
+      <stop offset="100%" stop-color="#D8A0A8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)"/>
+  <path d="M36 14C25.5 14 17 22.5 17 33C17 43.5 25.5 52 36 52C40.8 52 45.2 50.2 48.5 47.2C41.2 46.8 35.4 40.7 35.4 33.3C35.4 25.9 41.2 19.8 48.5 19.4C45.2 16 40.8 14 36 14Z" fill="url(#moonGrad)"/>
+  <path d="M47 26.5C47 24.5 49.5 23.5 51 25C52.5 23.5 55 24.5 55 26.5C55 29 51 32 51 32C51 32 47 29 47 26.5Z" fill="url(#heartGrad)"/>
+  <circle cx="15" cy="17" r="1.6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="48" cy="14" r="1.2" fill="#FFB6D9" opacity="0.9"/>
+</svg>

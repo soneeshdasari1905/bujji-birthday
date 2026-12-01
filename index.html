@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A Little World Made Just For You ❤️ — An interactive midnight birthday surprise dedicated to Bujji from Soneesh." />
+  <meta name="theme-color" content="#160B2E" />
+  <title>A Little World Made Just For You ❤️ | Happy Birthday Bujji</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts: Poppins, Playfair Display, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Midnight Canvases -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Glowing Moon Backdrop -->
+  <div class="ambient-moon-layer" aria-hidden="true">
+    <div class="ambient-moon">
+      <div class="moon-halo"></div>
+      <div class="moon-surface">
+        <span class="moon-crater crater-1"></span>
+        <span class="moon-crater crater-2"></span>
+        <span class="moon-crater crater-3"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Music Control -->
+  <div class="music-player" id="music-player">
+    <button
+      type="button"
+      class="music-toggle-btn"
+      id="music-toggle-btn"
+      aria-label="Toggle background music"
+      aria-pressed="false"
+      title="Play / Pause Music"
+    >
+      <span class="music-eq" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <i data-lucide="music" class="music-icon" aria-hidden="true"></i>
+      <span class="music-label" id="music-label">Play Music</span>
+    </button>
+  </div>
+
+  <!-- Preview Mode Floating Banner (Visible only when early-previewing before Dec 5 IST) -->
+  <div class="preview-banner hidden" id="preview-banner" role="status" aria-live="polite">
+    <span class="preview-badge">
+      <i data-lucide="sparkles" aria-hidden="true"></i>
+      Early Preview Mode
+    </span>
+    <button type="button" class="preview-exit-btn" id="exit-preview-btn">
+      Return to Countdown
+    </button>
+  </div>
+
+  <!-- Section Navigation Dots (Shown when celebration sections are unlocked) -->
+  <nav class="section-nav hidden" id="section-nav" aria-label="Birthday Journey Sections">
+    <button type="button" class="nav-dot active" data-target="welcome-section" aria-label="Welcome"></button>
+    <button type="button" class="nav-dot" data-target="countdown-section" aria-label="Countdown"></button>
+    <button type="button" class="nav-dot" data-target="reveal-section" aria-label="Birthday Reveal"></button>
+    <button type="button" class="nav-dot" data-target="letter-section" aria-label="Message From My Heart"></button>
+    <button type="button" class="nav-dot" data-target="wishes-section" aria-label="Four Special Wishes"></button>
+    <button type="button" class="nav-dot" data-target="gift-section" aria-label="Interactive Surprise Gift"></button>
+    <button type="button" class="nav-dot" data-target="final-section" aria-label="Final Celebration"></button>
+  </nav>
+
+  <!-- Hidden HTML5 Audio Element (Gracefully handled if local file is missing) -->
+  <audio id="bg-music" preload="auto" loop>
+    <source src="assets/music/birthday-melody.wav" type="audio/wav" />
+  </audio>
+
+  <main id="app-main">
+    <!-- =========================================================
+         SECTION 1: MAGICAL WELCOME SCREEN
+         ========================================================= -->
+    <section id="welcome-section" class="section welcome-section active-section" aria-labelledby="welcome-heading">
+      <div class="floating-hearts-layer" id="welcome-hearts" aria-hidden="true"></div>
+
+      <div class="container welcome-container">
+        <div class="glass-card welcome-card">
+          <div class="welcome-crest" aria-hidden="true">
+            <span class="crest-ring"></span>
+            <i data-lucide="sparkles" class="crest-icon"></i>
+          </div>
+
+          <p class="eyebrow-text">A Little World Made Just For You ❤️</p>
+
+          <h1 id="welcome-heading" class="welcome-title">
+            Hey Bujji! ❤️
+          </h1>
+
+          <div class="welcome-copy">
+            <p class="welcome-line">Someone has created a little world just for you.</p>
+            <p class="welcome-line">There is something special waiting for you.</p>
+            <p class="welcome-line highlight-question">Are you ready to discover it?</p>
+          </div>
+
+          <div class="welcome-actions">
+            <button type="button" class="glow-btn primary-cta" id="open-surprise-btn">
+              <span>OPEN YOUR SURPRISE ❤️</span>
+              <i data-lucide="arrow-right" class="btn-icon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: MIDNIGHT COUNTDOWN
+         ========================================================= -->
+    <section id="countdown-section" class="section countdown-section hidden-section" aria-labelledby="countdown-heading">
+      <div class="container countdown-container">
+        <div class="glass-card countdown-card">
+          <div class="section-badge">
+            <i data-lucide="moon-star" aria-hidden="true"></i>
+            <span>December 5, 2026 • 12:00 AM IST</span>
+          </div>
+
+          <h2 id="countdown-heading" class="section-heading">
+            Something Beautiful Is About To Begin...
+          </h2>
+
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="polite">
+            <div class="time-box">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <p class="countdown-subtext" id="countdown-status">
+            Counting every starry second until midnight in India (Asia/Kolkata) for Bujji. ✨
+          </p>
+
+          <div class="countdown-actions" id="countdown-actions">
+            <button type="button" class="ghost-btn preview-trigger-btn" id="preview-celebration-btn">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Preview Birthday Celebration</span>
+            </button>
+          </div>
+
+          <div class="midnight-unlocked-cta hidden" id="midnight-unlocked-cta">
+            <p class="midnight-banner-text">✨ Midnight Has Arrived! It's Time, Bujji! ✨</p>
+            <button type="button" class="glow-btn" id="enter-celebration-btn">
+              <span>ENTER YOUR BIRTHDAY WORLD ❤️</span>
+              <i data-lucide="heart" class="btn-icon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CELEBRATION JOURNEY (SECTIONS 3 - 7)
+         ========================================================= -->
+    <div id="celebration-journey" class="celebration-journey hidden-journey">
+      <!-- SECTION 3: THE BIRTHDAY REVEAL -->
+      <section id="reveal-section" class="section reveal-section" aria-labelledby="reveal-heading">
+        <div class="balloons-layer" id="balloons-layer" aria-hidden="true"></div>
+        <div class="floating-hearts-layer" id="reveal-hearts" aria-hidden="true"></div>
+
+        <div class="container reveal-container">
+          <div class="floral-ornament top-ornament" aria-hidden="true">
+            <img
+              src="assets/images/midnight-floral.svg"
+              alt=""
+              class="floral-img"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <p class="reveal-lead">Today is not just another day...</p>
+          <p class="reveal-lead reveal-lead-second">Today is the day someone incredibly special was born.</p>
+
+          <h2 id="reveal-heading" class="birthday-hero-title">
+            HAPPY BIRTHDAY,<br />
+            <span class="bujji-highlight">BUJJI! ❤️</span>
+          </h2>
+
+          <div class="reveal-actions">
+            <button type="button" class="glow-btn secondary-cta" id="reveal-next-btn">
+              <span>Read My Letter For You</span>
+              <i data-lucide="chevron-down" class="btn-icon" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="ghost-btn fireworks-btn" id="more-fireworks-btn">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Launch More Fireworks</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: A MESSAGE FROM MY HEART -->
+      <section id="letter-section" class="section letter-section" aria-labelledby="letter-heading">
+        <div class="container letter-container">
+          <div class="section-header">
+            <span class="section-kicker">Straight From Soneesh</span>
+            <h2 id="letter-heading" class="section-heading">
+              A Little Message From My Heart ❤️
+            </h2>
+          </div>
+
+          <article class="letter-paper" aria-label="Personal birthday letter to Bujji">
+            <div class="letter-hearts-decor" aria-hidden="true">
+              <span class="decor-heart h1">❤️</span>
+              <span class="decor-heart h2">✨</span>
+              <span class="decor-heart h3">💜</span>
+              <span class="decor-heart h4">🌸</span>
+            </div>
+
+            <div class="letter-floral-corner top-left" aria-hidden="true">
+              <img
+                src="assets/images/midnight-floral.svg"
+                alt=""
+                class="floral-img"
+                onerror="this.style.display='none'"
+              />
+            </div>
+
+            <div class="letter-body-wrap">
+              <div id="letter-content" class="letter-content" aria-live="off"></div>
+              <span class="typewriter-cursor" id="typewriter-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <div class="letter-controls">
+              <button type="button" class="ghost-btn small-btn" id="skip-typewriter-btn">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>Show Full Letter</span>
+              </button>
+              <button type="button" class="ghost-btn small-btn hidden" id="replay-typewriter-btn">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Replay Writing</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FOUR SPECIAL WISHES -->
+      <section id="wishes-section" class="section wishes-section" aria-labelledby="wishes-heading">
+        <div class="container wishes-container">
+          <div class="section-header">
+            <span class="section-kicker">Wrapped In Stardust</span>
+            <h2 id="wishes-heading" class="section-heading">
+              Four Little Wishes For You ❤️
+            </h2>
+          </div>
+
+          <div class="wishes-grid">
+            <article class="wish-card wish-happiness">
+              <div class="wish-icon-wrap" aria-hidden="true">
+                <i data-lucide="sparkles" class="wish-icon"></i>
+              </div>
+              <h3 class="wish-title">HAPPINESS</h3>
+              <p class="wish-text">
+                May your life always be filled with happiness, laughter, and countless beautiful moments.
+              </p>
+            </article>
+
+            <article class="wish-card wish-success">
+              <div class="wish-icon-wrap" aria-hidden="true">
+                <i data-lucide="star" class="wish-icon"></i>
+              </div>
+              <h3 class="wish-title">SUCCESS</h3>
+              <p class="wish-text">
+                May every dream you chase become reality, and may you achieve everything you wish for.
+              </p>
+            </article>
+
+            <article class="wish-card wish-love">
+              <div class="wish-icon-wrap" aria-hidden="true">
+                <i data-lucide="heart" class="wish-icon"></i>
+              </div>
+              <h3 class="wish-title">LOVE</h3>
+              <p class="wish-text">
+                May you always feel appreciated, valued, respected, and loved.
+              </p>
+            </article>
+
+            <article class="wish-card wish-memories">
+              <div class="wish-icon-wrap" aria-hidden="true">
+                <i data-lucide="camera" class="wish-icon"></i>
+              </div>
+              <h3 class="wish-title">MEMORIES</h3>
+              <p class="wish-text">
+                May this new year of your life bring beautiful experiences and unforgettable memories.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: INTERACTIVE SURPRISE GIFT -->
+      <section id="gift-section" class="section gift-section" aria-labelledby="gift-heading">
+        <div class="container gift-container">
+          <div class="section-header">
+            <span class="section-kicker">Especially For Bujji</span>
+            <h2 id="gift-heading" class="section-heading">
+              Wait... There's One More Surprise! 🎁
+            </h2>
+          </div>
+
+          <div class="gift-stage">
+            <div class="gift-aura" aria-hidden="true"></div>
+            <div class="gift-hearts-burst" id="gift-hearts-burst" aria-hidden="true"></div>
+
+            <!-- Interactive Animated Gift Box -->
+            <div
+              class="gift-box"
+              id="gift-box"
+              role="button"
+              tabindex="0"
+              aria-label="Interactive birthday gift box for Bujji"
+            >
+              <div class="gift-lid" id="gift-lid">
+                <div class="gift-bow">
+                  <span class="bow-loop left"></span>
+                  <span class="bow-loop right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+                <div class="gift-lid-ribbon"></div>
+              </div>
+              <div class="gift-body">
+                <div class="gift-ribbon-v"></div>
+                <div class="gift-ribbon-h"></div>
+                <div class="gift-inner-glow"></div>
+              </div>
+            </div>
+
+            <button type="button" class="glow-btn gift-btn" id="open-gift-btn">
+              <i data-lucide="gift" class="btn-icon" aria-hidden="true"></i>
+              <span>OPEN YOUR GIFT ❤️</span>
+            </button>
+
+            <!-- Hidden Revealed Message -->
+            <div class="glass-card gift-message-card hidden" id="gift-message-card" aria-live="polite">
+              <div class="gift-message-glow" aria-hidden="true"></div>
+              <p class="gift-quote">
+                If I could give you one thing in this world, it would be the ability to see yourself through my eyes, so you could understand how special you truly are.
+              </p>
+              <p class="gift-quote-highlight">
+                You deserve all the happiness in the world, Bujji. ❤️
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FINAL BIRTHDAY CELEBRATION -->
+      <section id="final-section" class="section final-section" aria-labelledby="final-heading">
+        <div class="floating-hearts-layer" id="final-hearts" aria-hidden="true"></div>
+
+        <div class="container final-container">
+          <div class="glass-card final-card">
+            <p class="final-kicker">ONCE AGAIN...</p>
+
+            <h2 id="final-heading" class="final-hero-title">
+              HAPPIEST BIRTHDAY, BUJJI! ❤️🎂
+            </h2>
+
+            <div class="final-mantras">
+              <p>Keep smiling.</p>
+              <p>Keep shining.</p>
+              <p>Keep being YOU.</p>
+            </div>
+
+            <p class="final-closing">
+              You deserve all the happiness in the world.
+            </p>
+
+            <div class="final-actions">
+              <button type="button" class="glow-btn replay-btn" id="replay-surprise-btn">
+                <i data-lucide="rotate-ccw" class="btn-icon" aria-hidden="true"></i>
+                <span>REPLAY YOUR SURPRISE ❤️</span>
+              </button>
+            </div>
+
+            <footer class="final-signature">
+              <p>Made with ❤️ especially for you.</p>
+              <p class="sender-name">— Soneesh</p>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Libraries: GSAP + ScrollTrigger & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
